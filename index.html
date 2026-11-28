@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website_Profil_LatisyaViandra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fredoka:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Animasi Awan & Sparkle Interaktif -->
+  <div class="sky-bg">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <canvas id="sparkle-canvas"></canvas>
+  </div>
+
+  <!-- ==========================================
+       0. SPLASH SCREEN (LAYAR PEMBUKA INTERAKTIF)
+  =========================================== -->
+  <div id="splash-screen" class="splash-screen">
+    <div id="sparkle-layer" class="sparkle-layer"></div>
+
+    <div class="splash-card">
+      <div class="splash-star-badge">✦ Hi There!</div>
+      <h1 class="splash-name">Welcome to Latisya's Space</h1>
+      <button id="enter-btn" class="play-btn" aria-label="Masuk ke Portofolio">
+        PLAY
+      </button>
+      <p class="splash-hint">tap to know more about me</p>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA WEBSITE -->
+  <div id="main-app" class="main-app hidden">
+    
+    <!-- NAVBAR -->
+    <header class="navbar-wrapper">
+      <nav class="navbar">
+        <a href="#home" class="nav-pill active">Home</a>
+        <a href="#about" class="nav-pill">About Me</a>
+        <a href="#experience" class="nav-pill">Experience & Achievements</a>
+        <a href="#memories-gallery" class="nav-pill">Memories</a>
+        <a href="#archive" class="nav-pill">Archive</a>
+        <a href="#social" class="nav-pill">Social Media</a>
+      </nav>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="section hero-section">
+      <div class="hero-container">
+        <div class="hero-photos">
+          <div class="window-card photo-1">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-1.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/220x250/bae6fd/1e3a8a?text=Foto+1'">
+          </div>
+          <div class="window-card photo-2">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-2.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/180x200/fbcfe8/831843?text=Foto+2'">
+          </div>
+          <div class="window-card photo-3">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-3.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/160x160/fef08a/713f12?text=Foto+3'">
+          </div>
+          <div class="window-card photo-4">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-4.jpg" alt="Foto 4" onerror="this.src='https://placehold.co/210x230/bbf7d0/14532d?text=Foto+4'">
+          </div>
+          <div class="window-card photo-5">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-5.jpg" alt="Foto 5" onerror="this.src='https://placehold.co/190x210/ddd6fe/4c1d95?text=Foto+5'">
+          </div>
+
+          <!-- TAMBAHAN 4 FOTO BARU (6 - 9) -->
+          <div class="window-card photo-6">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-6.jpg" alt="Foto 6" onerror="this.src='https://placehold.co/170x190/bae6fd/1e3a8a?text=Foto+6'">
+          </div>
+          <div class="window-card photo-7">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-7.jpg" alt="Foto 7" onerror="this.src='https://placehold.co/165x185/fbcfe8/831843?text=Foto+7'">
+          </div>
+          <div class="window-card photo-8">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-8.jpg" alt="Foto 8" onerror="this.src='https://placehold.co/175x195/fef08a/713f12?text=Foto+8'">
+          </div>
+          <div class="window-card photo-9">
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <img src="assets/img/hero-9.jpg" alt="Foto 9" onerror="this.src='https://placehold.co/160x180/bbf7d0/14532d?text=Foto+9'">
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <span class="hero-prefix">Portofolio</span>
+          <h2 class="hero-name-script">Latisya Viandra</h2>
+          <div class="hero-tagline-box">
+            <p class="hero-role">Where Public Speaking Meets Digital Innovation</p>
+          </div>
+          <blockquote class="hero-quote">
+            “Jika kamu tidak bekerja untuk mengejar impimu, maka orang lain akan memperkerjakanmu untuk mengejar mimpi mereka.”
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge yellow-pill">About Me</span>
+          <h2 class="section-title">Who Am I?</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="y2k-box about-bio">
+            <div class="window-header pink-header">
+              <span>Little Bits of Me</span>
+              <div class="window-dots"><i></i><i></i><i></i></div>
+            </div>
+            <div class="box-body">
+              <p>
+                Akrab dipanggil Latisya, mahasiswi <strong>S1 Sistem Informasi di Universitas Tanjungpura (UNTAN)</strong> yang tumbuh dengan ragam latar belakang dan pengalaman. Sejak SMP, saya aktif mengeksplorasi berbagai kegiatan, mulai dari dunia organisasi, <em>public speaking</em>, hingga mengelola usaha kecil secara mandiri. Semuanya ikut membentuk karakter diri saya hingga hari ini.
+              </p>
+              <p style="margin-top: 0.75rem;">
+                Di balik ketertarikan saya pada seni berkomunikasi dan kepemimpinan, saya juga memiliki ketertarikan kuat pada dunia angka, logika berhitung, dan analisis data. Perpaduan antara kemampuan komunikasi, ketelitian dalam berhitung, serta perencanaan yang terstruktur inilah yang membuat saya mantap keluar dari zona nyaman untuk mendalami Sistem Informasi. Semua itu bukan sekadar ikut-ikutan, melainkan langkah penuh pertimbangan. Ke depannya, saya bertekad terus memperkaya portofolio dengan berbagai pengalaman baru yang selaras dengan dunia teknologi dan Sistem Informasi.
+              </p>
+              <div class="interest-tags">
+                <span class="tag-chip blue">🎙️ Public Speaking & MC</span>
+                <span class="tag-chip pink">📊 Data Analysis & Logic</span>
+                <span class="tag-chip green">🔍 Exploring New Systems</span>
+                <span class="tag-chip yellow">🚀 Leadership & Event</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="y2k-box edu-box">
+              <div class="oval-label">Education</div>
+              <ul class="timeline-list">
+                <li>
+                  <span class="flower-bullet">✿</span>
+                  <div>
+                    <small>2026 – Present</small>
+                    <h4>Tanjungpura University (UNTAN)</h4>
+                    <p>Bachelor of Information Systems Student</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="flower-bullet">✿</span>
+                  <div>
+                    <small>2023 – 2026</small>
+                    <h4>State Senior High School 1 Ketapang</h4>
+                    <p>Graduated as the Top 10 Student of Class 2026</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="flower-bullet">✿</span>
+                  <div>
+                    <small>2020 – 2023</small>
+                    <h4>State Junior High School 1 Ketapang</h4>
+                    <p>Graduated as the Top 6 Student of Class 2023</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCE & EDUCATION -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="piece-header">
+          <span class="pill-badge pink-pill">The Piece of My Life</span>
+          <h2 class="piece-title">
+            <span class="big-script">Experience & Achievements</span>
+          </h2>
+          <p class="piece-subtitle">✦ Ketika keberanian memimpin langkah, setiap proses melahirkan cerita ✦</p>
+        </div>
+
+        <div class="y2k-exp-columns">
+          <div class="y2k-exp-group">
+            <div class="y2k-capsule-heading">Leadership Experiences</div>
+            <ul class="y2k-flower-timeline">
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2026 - 2027</span>
+                  <strong>Panitia INFEST 2027</strong>
+                  <p>Staff Divisi Acara</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2025 – 2026</span>
+                  <strong>Organisasi Siswa Intra Sekolah (OSIS)</strong>
+                  <p>Ketua</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2025 – 2026</span>
+                  <strong>Pramuka Gugus Depan Sultan Agung Dara Juanti</strong>
+                  <p>Dewan Ambalan bidang Teknik Pramuka </p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2026</span>
+                  <strong>Panitia Video Angkatan</strong>
+                  <p>Koordinator Lapangan</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2025 – 2026</span>
+                  <strong>Marching Band Gita Enggang Adhirajasa</strong>
+                  <p>Belira</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2025</span>
+                  <strong>Panitia Latihan Gabungan BERSANYI</strong>
+                  <p>Penanggung Jawab Bidang Acara</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2024 – 2025</span>
+                  <strong>Pramuka Gugus Depan Sultan Agung Dara Juanti</strong>
+                  <p>Bantara Pramuka</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2024</span>
+                  <strong>MPLS (Masa Pengenalan Lingkungan Sekolah)</strong>
+                  <p>Ketua Panitia</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2024</span>
+                  <strong>Sangga Kerja JUMPARA III Kodim 1203</strong>
+                  <p>Divisi Acara</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2023 – 2024</span>
+                  <strong>Organisasi Siswa Intra Sekolah (OSIS)</strong>
+                  <p>Penanggung Jawab Divisi Humas dan Aspirasi Publik</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2022 – 2023</span>
+                  <strong>Organisasi Siswa Intra Sekolah (OSIS)</strong>
+                  <p>Sekretaris 2</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2021 – 2022</span>
+                  <strong>Organisasi Siswa Intra Sekolah (OSIS)</strong>
+                  <p>Anggota Divisi</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="y2k-exp-group">
+            <div class="y2k-capsule-heading">Certificates & Achievements</div>
+            <ul class="y2k-flower-timeline">
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2025</span>
+                  <strong>Juara 2 FLS3N cabang lomba Monolog tingkat Kabupaten</strong>
+                  <p>Individu</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2025</span>
+                  <strong>Juara 4 Lomba Vokal Grup Hari Ulang Tahun (HUT) ke-64 Pramuka</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2025</span>
+                  <strong>Juara 3 Selekda Statistic Competition FMIPA Universitas Tanjungpura</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2025</span>
+                  <strong>Juara 3 Lomba Joget Komando dalam kegiatan Smanda Euphoria</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2025</span>
+                  <strong>Juara 1 Lomba Joget Komando kategori campuran, Dinas Pemuda dan Olahraga (Dispora)</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2024</span>
+                  <strong>Peringkat 2 Mathematics Competition FKIP Universitas Tanjungpura tingkat Kabupaten</strong>
+                  <p>Individu</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2024</span>
+                  <strong>Juara 3 Lomba Joget Komando Dinas Pemuda dan Olahraga (Dispora) kategori putri</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2024</span>
+                  <strong>Juara 2 Lomba Joget Komando Gabungan Organisasi Wanita (GOW) Ketapang</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2023</span>
+                  <strong>Juara 1 Senam Pramuka Hari Ulang Tahun (HUT) ke-62 Pramuka</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2023</span>
+                  <strong>Juara 1 Lomba Joget Komando Dinas Pemuda dan Olahraga (Dispora) kategori Putri</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🏆</span>
+                <div class="node-detail">
+                  <span class="node-year">2023</span>
+                  <strong>Juara Umum Perkemahan Sabtu-Minggu oleh Pramuka SMA Negeri 1 Ketapang kategori sangga putri</strong>
+                  <p>Kelompok</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="y2k-exp-columns" style="margin-top: 3rem;">
+          <div class="y2k-exp-group">
+            <div class="y2k-capsule-heading">Mentor and Coach Experience</div>
+            <ul class="y2k-flower-timeline">
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2026</span>
+                  <strong>Pelatih Kompetisi Kepramukaan</strong>
+                  <p>1. Membimbing 10 anggota muda melalui program latihan terstruktur dan berdisiplin tinggi.</p>
+                  <p>2. Menganalisis hasil latihan secara berkala untuk mengevaluasi kelemahan dan menyempurnakan strategi teknis peserta sebelum hari H.</p>
+                  <p>3. Berhasil mengarahkan tim binaan meraih Juara 2 pada Peringatan Hari Ulang Tahun (HUT) ke-42 Gugus Depan (Gudep) dan Kelompok Kemah Penggalang (KKP) Rana Scout SMP Negeri 3 Ketapang.</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2026</span>
+                  <strong>Pelatih FLS3N cabang lomba Monolog</strong>
+                  <p>1. Menyalurkan kemampuan yang dimiliki dengan membimbing perwakilan sekolah melalui metode peragaan langsung dan koreksi rinci untuk memastikan kualitas performa yang matang.</p>
+                  <p>2. Berhasil menjuarai tingkat Kabupaten (Juara 1), lolos seleksi Provinsi, hingga menjadi Finalis Tingkat Nasional.</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2025</span>
+                  <strong>Pelatih Joget Komando Politap Open House</strong>
+                  <p>1. Membimbing dan mengarahkan 8 peserta secara intensif dengan menerapkan standar kedisiplinan waktu dan evaluasi serta koreksi langsung di lapangan hingga memastikan kesiapan performa tim secara utuh selama masa persiapan hingga hari pertandingan.</p>
+                  <p>2. Berhasil mendapat predikat Juara 1 dalam Politap Open House 2025</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">🌸</span>
+                <div class="node-detail">
+                  <span class="node-year">2024</span>
+                  <strong>Pelatih Joget Komando SD</strong>
+                  <p>Membimbing 10 siswa sekolah dasar secara konsisten sebagai bentuk kesiapan maju ke ajang perlombaan dengan alur latihan secara bertahap agar mampu tampil maksimal tanpa rasa ragu.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="y2k-exp-group">
+            <div class="y2k-capsule-heading">Work Experience</div>
+            <ul class="y2k-flower-timeline">
+              <li>
+                <span class="flower-node">💼</span>
+                <div class="node-detail">
+                  <span class="node-year">2026</span>
+                  <strong>Co-Founder & Crafter @blossom.charmm (on ig)</strong>
+                  <p>1. Mendirikan dan menjalankan kemitraan bisnis produk handmade bersama mitra kerja melalui pembagian peran dan alokasi tugas yang seimbang.</p>
+                  <p>2. Membangun komunikasi yang profesional, jujur, dan berempati guna meminimalisasi potensi konflik internal serta menjaga soliditas tim.</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">💼</span>
+                <div class="node-detail">
+                  <span class="node-year">2023 - 2025</span>
+                  <strong>Small Business Owner (Culinary & Retail) @haysnackid (on ig)</strong>
+                  <p>1. Mengelola arus kas, pencatatan transaksi harian, pemisahan modal usaha, serta penetapan harga jual produk secara mandiri.</p>
+                  <p>2. Menjalankan operasional pemasaran digital, mengelola saluran komunikasi, dan memberikan layanan pelanggan secara responsif dan profesional.</p>
+                  <p>3. Mengelola proses produksi dengan mitigasi risiko yang terukur, hingga berhasil mencapai kapasitas produksi mandiri sebanyak 8 kg brownies cookies pada momen Lebaran.</p>
+                </div>
+              </li>
+              <li>
+                <span class="flower-node">💼</span>
+                <div class="node-detail">
+                  <span class="node-year">2023 - 2024</span>
+                  <strong>Pelatih Pramuka (Ekstrakurikuler Mingguan) SDN 04 Delta Pawan</strong>
+                  <p>1. Meneruskan amanah dari pelatih terdahulu untuk memimpin dan mengelola latihan rutin Pramuka SD secara berkelanjutan.</p>
+                  <p>2. Mengombinasikan materi teknis kepramukaan dengan simulasi praktik langsung untuk membangun antusiasme serta partisipasi aktif siswa.</p>
+                  <p>3. Merancang dan memfasilitasi games interaktif edukatif yang disisipkan dalam materi kepramukaan mingguan guna meningkatkan keterlibatan (engagement) serta antusiasme belajar siswa cilik.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. MEMORIES GALLERY SECTION -->
+    <section id="memories-gallery" class="section memory-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge pink-pill">Memories</span>
+          <h2 class="section-title">You are the producer, actor, and editor of your own movie!</h2>
+          <p class="section-desc">✦ Geser ke samping, yuk! Intip sedikit cuplikan kisah dan memori berhargaku ✦</p>
+        </div>
+
+        <div class="film-roll-wrapper">
+          <div class="film-canister">
+            <span class="canister-label">VII-VIII-IX</span>
+            <span class="canister-sub">Middle School Daze</span>
+          </div>
+
+          <div class="film-strip-track">
+            <div class="film-frame"><img src="assets/img/memory-1.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+1'"></div>
+            <div class="film-frame"><img src="assets/img/memory-2.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+2'"></div>
+            <div class="film-frame"><img src="assets/img/memory-3.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+3'"></div>
+            <div class="film-frame"><img src="assets/img/memory-4.jpg" alt="Foto 4" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+4'"></div>
+            <div class="film-frame"><img src="assets/img/memory-5.jpg" alt="Foto 5" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+5'"></div>
+            <div class="film-frame"><img src="assets/img/memory-6.jpg" alt="Foto 6" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+6'"></div>
+            <div class="film-frame"><img src="assets/img/memory-7.jpg" alt="Foto 7" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+7'"></div>
+            <div class="film-frame"><img src="assets/img/memory-8.jpg" alt="Foto 8" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+8'"></div>
+            <div class="film-frame"><img src="assets/img/memory-9.jpg" alt="Foto 9" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+9'"></div>
+            <div class="film-frame"><img src="assets/img/memory-10.jpg" alt="Foto 10" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+10'"></div>
+            <div class="film-frame"><img src="assets/img/memory-11.jpg" alt="Foto 11" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+11'"></div>
+            <div class="film-frame"><img src="assets/img/memory-12.jpg" alt="Foto 12" onerror="this.src='https://placehold.co/120x120/bae6fd/1e3a8a?text=Foto+12'"></div>
+            <div class="film-frame"><img src="assets/img/memory-13.jpg" alt="Foto 13" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+13'"></div>
+            <div class="film-frame"><img src="assets/img/memory-14.jpg" alt="Foto 14" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+14'"></div>
+            <div class="film-frame"><img src="assets/img/memory-15.jpg" alt="Foto 15" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+15'"></div>
+            <div class="film-frame"><img src="assets/img/memory-16.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img/memory-17.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img/memory-18.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+            <div class="film-frame"><img src="assets/img/memory-19.jpg" alt="Foto 19" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+19'"></div>
+            <div class="film-frame"><img src="assets/img/memory-20.jpg" alt="Foto 20" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+20'"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.1 MEMORIES GALLERY SECTION -->
+    <section id="memories-gallery" class="section memory-section">
+      <div class="container">
+        <div class="film-roll-wrapper">
+          <div class="film-canister">
+            <span class="canister-label">X-XI-XII</span>
+            <span class="canister-sub">High School Era</span>
+          </div>
+
+          <div class="film-strip-track">
+            <div class="film-frame"><img src="assets/img/memory-21.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+1'"></div>
+            <div class="film-frame"><img src="assets/img/memory-22.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+2'"></div>
+            <div class="film-frame"><img src="assets/img/memory-23.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+3'"></div>
+            <div class="film-frame"><img src="assets/img/memory-24.jpg" alt="Foto 4" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+4'"></div>
+            <div class="film-frame"><img src="assets/img/memory-25.jpg" alt="Foto 5" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+5'"></div>
+            <div class="film-frame"><img src="assets/img/memory-26.jpg" alt="Foto 6" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+6'"></div>
+            <div class="film-frame"><img src="assets/img/memory-27.jpg" alt="Foto 7" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+7'"></div>
+            <div class="film-frame"><img src="assets/img/memory-28.jpg" alt="Foto 8" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+8'"></div>
+            <div class="film-frame"><img src="assets/img/memory-29.jpg" alt="Foto 9" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+9'"></div>
+            <div class="film-frame"><img src="assets/img/memory-30.jpg" alt="Foto 10" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+10'"></div>
+            <div class="film-frame"><img src="assets/img/memory-31.jpg" alt="Foto 11" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+11'"></div>
+            <div class="film-frame"><img src="assets/img/memory-32.jpg" alt="Foto 12" onerror="this.src='https://placehold.co/120x120/bae6fd/1e3a8a?text=Foto+12'"></div>
+            <div class="film-frame"><img src="assets/img/memory-33.jpg" alt="Foto 13" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+13'"></div>
+            <div class="film-frame"><img src="assets/img/memory-34.jpg" alt="Foto 14" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+14'"></div>
+            <div class="film-frame"><img src="assets/img/memory-35.jpg" alt="Foto 15" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+15'"></div>
+            <div class="film-frame"><img src="assets/img/memory-36.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img/memory-37.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img/memory-38.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+            <div class="film-frame"><img src="assets/img/memory-39.jpg" alt="Foto 19" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+19'"></div>
+            <div class="film-frame"><img src="assets/img/memory-40.jpg" alt="Foto 20" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+20'"></div>
+            <div class="film-frame"><img src="assets/img/memory-70.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+1'"></div>
+            <div class="film-frame"><img src="assets/img/memory-71.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+2'"></div>
+            <div class="film-frame"><img src="assets/img/memory-72.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+3'"></div>
+            <div class="film-frame"><img src="assets/img/memory-73.jpg" alt="Foto 4" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+4'"></div>
+            <div class="film-frame"><img src="assets/img/memory-74.jpg" alt="Foto 5" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+5'"></div>
+            <div class="film-frame"><img src="assets/img/memory-75.jpg" alt="Foto 6" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+6'"></div>
+            <div class="film-frame"><img src="assets/img/memory-76.jpg" alt="Foto 7" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+7'"></div>
+            <div class="film-frame"><img src="assets/img/memory-77.jpg" alt="Foto 8" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+8'"></div>
+            <div class="film-frame"><img src="assets/img/memory-78.jpg" alt="Foto 9" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+9'"></div>
+            <div class="film-frame"><img src="assets/img/memory-79.jpg" alt="Foto 10" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+10'"></div>
+            <div class="film-frame"><img src="assets/img/memory-80.jpg" alt="Foto 11" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+11'"></div>
+            <div class="film-frame"><img src="assets/img/memory-81.jpg" alt="Foto 12" onerror="this.src='https://placehold.co/120x120/bae6fd/1e3a8a?text=Foto+12'"></div>
+            <div class="film-frame"><img src="assets/img/memory-82.jpg" alt="Foto 13" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+13'"></div>
+            <div class="film-frame"><img src="assets/img/memory-83.jpg" alt="Foto 14" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+14'"></div>
+            <div class="film-frame"><img src="assets/img/memory-84.jpg" alt="Foto 15" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+15'"></div>
+            <div class="film-frame"><img src="assets/img/memory-85.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img/memory-86.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img/memory-87.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+            <div class="film-frame"><img src="assets/img/memory-88.jpg" alt="Foto 19" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+19'"></div>
+            <div class="film-frame"><img src="assets/img/memory-89.jpg" alt="Foto 20" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+20'"></div>
+            <div class="film-frame"><img src="assets/img/memory-90.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img/memory-91.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img/memory-92.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+            <div class="film-frame"><img src="assets/img/memory-93.jpg" alt="Foto 19" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+19'"></div>
+            <div class="film-frame"><img src="assets/img/memory-94.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img/memory-95.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img/memory-96.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+            <div class="film-frame"><img src="assets/img/memory-97.jpg" alt="Foto 19" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+19'"></div>
+            <div class="film-frame"><img src="assets/img/memory-98.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img/memory-99.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img/memory-100.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+            <div class="film-frame"><img src="assets/img/memory-101.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img/memory-102.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img/memory-103.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+            <div class="film-frame"><img src="assets/img/memory-104.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img/memory-105.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img/memory-106.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.2 MEMORIES GALLERY SECTION -->
+    <section id="memories-gallery" class="section memory-section">
+      <div class="container">
+        <div class="film-roll-wrapper">
+          <div class="film-canister">
+            <span class="canister-label">Freshman Year</span>
+            <span class="canister-sub">University Phase</span>
+          </div>
+
+          <div class="film-strip-track">
+            <div class="film-frame"><img src="assets/img_1/memory-41.jpg" alt="Foto 1" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+1'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-42.jpg" alt="Foto 2" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+2'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-43.jpg" alt="Foto 3" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+3'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-44.jpg" alt="Foto 4" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+4'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-45.jpg" alt="Foto 5" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+5'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-46.jpg" alt="Foto 6" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+6'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-47.jpg" alt="Foto 7" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+7'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-48.jpg" alt="Foto 8" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+8'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-49.jpg" alt="Foto 9" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+9'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-50.jpg" alt="Foto 10" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+10'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-51.jpg" alt="Foto 11" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+11'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-52.jpg" alt="Foto 12" onerror="this.src='https://placehold.co/120x120/bae6fd/1e3a8a?text=Foto+12'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-53.jpg" alt="Foto 13" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+13'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-54.jpg" alt="Foto 14" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+14'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-55.jpg" alt="Foto 15" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+15'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-56.jpg" alt="Foto 16" onerror="this.src='https://placehold.co/180x160/fbcfe8/831843?text=Foto+16'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-57.jpg" alt="Foto 17" onerror="this.src='https://placehold.co/180x160/bae6fd/1e3a8a?text=Foto+17'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-58.jpg" alt="Foto 18" onerror="this.src='https://placehold.co/180x160/fef08a/713f12?text=Foto+18'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-59.jpg" alt="Foto 19" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+19'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-60.jpg" alt="Foto 20" onerror="this.src='https://placehold.co/180x160/bbf7d0/14532d?text=Foto+19'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-61.jpg" alt="Foto 21" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+20'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-62.jpg" alt="Foto 22" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+20'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-63.jpg" alt="Foto 23" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+20'"></div>
+            <div class="film-frame"><img src="assets/img_1/memory-64.jpg" alt="Foto 24" onerror="this.src='https://placehold.co/180x160/ddd6fe/4c1d95?text=Foto+20'"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ARCHIVE SECTION -->
+    <section id="archive" class="section archive-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge pink-pill">Material Archive</span>
+          <h2 class="section-title">2026 Partisi Record Archive</h2>
+          <p class="section-desc">Click one of the folders below to open the full note sheet.</p>
+        </div>
+
+        <div class="archive-folders-grid">
+          <button class="folder-card folder-dusty-pink" data-archive="0">
+            <div class="folder-tab"></div>
+            <div class="folder-body">
+              <span class="folder-label">PARTISI 1</span>
+              <h3>Material Archive 1</h3>
+              <p>Click to open the record ↗</p>
+            </div>
+          </button>
+          
+          <button class="folder-card folder-dusty-pink" data-archive="1">
+            <div class="folder-tab"></div>
+            <div class="folder-body">
+              <span class="folder-label">PARTISI 1</span>
+              <h3>Material Archive 2</h3>
+              <p>Click to open the record ↗</p>
+            </div>
+          </button>
+
+          <button class="folder-card folder-dusty-pink" data-archive="2">
+            <div class="folder-tab"></div>
+            <div class="folder-body">
+              <span class="folder-label">PARTISI 2</span>
+              <h3>Material Archive 1</h3>
+              <p>Click to open the record ↗</p>
+            </div>
+          </button>
+
+          <button class="folder-card folder-dusty-pink" data-archive="3">
+            <div class="folder-tab"></div>
+            <div class="folder-body">
+              <span class="folder-label">PARTISI 2</span>
+              <h3>Material Archive 2</h3>
+              <p>Click to open the record ↗</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SOCIAL MEDIA & ID CARD SECTION -->
+    <footer id="social" class="section social-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge pink-pill">Identity Card</span>
+          <h2 class="section-title">Let's Connect!</h2>
+        </div>
+
+        <div class="id-card-wrapper">
+          <div class="id-card">
+            <div class="id-card-header">
+              <span class="id-card-deco">❦</span>
+              <h3>Latisya's Identification Card</h3>
+              <span class="id-card-deco">❦</span>
+            </div>
+
+            <div class="id-card-body">
+              <div class="id-photo-box">
+                <img src="assets/img/hero-10.jpg" alt="Latisya Viandra" onerror="this.src='https://placehold.co/140x170/fbcfe8/831843?text=Latisya'">
+              </div>
+
+              <div class="id-info-grid">
+                <div class="id-info-item">
+                  <span class="id-label">NAME</span>
+                  <span class="id-value">Latisya Viandra</span>
+                </div>
+                <div class="id-info-item">
+                  <span class="id-label">POSITION</span>
+                  <span class="id-value">Information Systems Student</span>
+                </div>
+                <div class="id-info-item">
+                  <span class="id-label">INSTAGRAM</span>
+                  <a href="https://instagram.com/latissyvi" target="_blank" class="id-link">@latissyvi ↗</a>
+                </div>
+                <div class="id-info-item">
+                  <span class="id-label">EMAIL</span>
+                  <a href="mailto:emailkamu@gmail.com" class="id-link">h1101261012@student.untan.ac.id</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="id-card-footer">
+              <div class="id-barcode"></div>
+              <div class="id-signature-box">
+                <span class="sig-label">Authorized Signature</span>
+                <span class="sig-name">Latisya Viandra</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="closing-statement text-center" style="margin-top: 2rem;">
+          <p>
+            Terima kasih telah meluangkan waktu untuk menjelajahi ruang digital kecil ini. <em>See you on top!</em>
+          </p>
+          <span class="copyright">© 2026 • The journey has just begun ✦</span>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- Penutup #main-app -->
+
+  <!-- MODAL POPUP LEMBAR CATATAN ARSIP -->
+  <div id="archive-modal" class="modal-overlay hidden">
+    <div class="modal-content y2k-box">
+      <div class="window-header yellow-header">
+        <span id="sheet-partition">PARTISI 1 - MATERIAL ARCHIVE 1</span>
+        <button id="close-modal-btn" class="close-modal-btn">× Tutup</button>
+      </div>
+      <div class="box-body sheet-body">
+        <div class="sheet-top-info">
+          <h3 id="sheet-title">Judul Materi</h3>
+          <p id="sheet-speaker" class="sheet-speaker">Pemateri / Topik Bahasan</p>
+        </div>
+
+        <div class="sheet-box-card">
+          <div class="sheet-img-wrap">
+            <img id="sheet-image" src="" alt="Dokumentasi Visual Materi" onerror="this.src='https://placehold.co/700x320/bae6fd/1e3a8a?text=Dokumentasi+Visual+Materi'">
+          </div>
+          <span id="sheet-img-caption" class="sheet-caption">Dokumentasi Visual / Infografis Materi</span>
+        </div>
+
+        <div class="sheet-box-card">
+          <div class="sheet-card-title">✦ Poin-Poin Esensial & Gagasan Utama</div>
+          <p id="sheet-summary">Ringkasan materi akan muncul di sini...</p>
+        </div>
+
+        <div class="sheet-box-card">
+          <div class="sheet-card-title">✦ Poin-Poin Esensial & Gagasan Utama</div>
+          <p id="sheet-reflection">Refleksi pribadi akan muncul di sini...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
